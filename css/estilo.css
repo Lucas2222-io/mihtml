@@ -373,4 +373,8 @@ section, footer { scroll-margin-top: 110px; }
     transition: none;
   }
 }
-
+@media (max-width: 700px) {
+  #portada {
+    padding-top: 10rem;
+  }
+}
