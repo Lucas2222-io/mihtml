@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Burga Hamburguesería | Hamburguesas artesanales en Mar del Plata</title>
+    <meta name="description" content="Hamburguesas artesanales con carne a la parrilla, cheddar fundido y pan brioche tostado. Mirá el menú, las sucursales y pedí online.">
+    <link rel="canonical" href="https://tudominio.com/">
+    <link rel="icon" href="favicon.png">
+    <meta name="theme-color" content="#faf3e0">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="La Burga Hamburguesería">
+    <meta property="og:description" content="Hamburguesas artesanales, carne jugosa e ingredientes frescos.">
+    <meta property="og:image" content="https://tudominio.com/hamburguesa.png">
+
+    <link rel="stylesheet" href="css/estilo.css">
+    <link rel="stylesheet" href="css/pedido.css">
+    <script src="js/pedido.js" defer></script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "La Burga Hamburguesería",
+      "url": "https://tudominio.com/",
+      "image": "https://tudominio.com/hamburguesa.png",
+      "telephone": "+54 000 000 0000",
+      "servesCuisine": "Hamburguesas",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Principal 123",
+        "addressLocality": "Mar del Plata",
+        "addressCountry": "AR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
+          "opens": "19:00",
+          "closes": "00:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Friday", "Saturday", "Sunday"],
+          "opens": "19:00",
+          "closes": "01:00"
+        }
+      ]
+    }
+    
+    </script>
+</head>
+<body>
+
+    <!-- Logo de la página -->
+    <header>
+        <a href="#" aria-label="La Burga Hamburguesería, inicio">
+            <img src="img/logo.png" alt="La Burga Hamburguesería">
+        </a>
+
+        <!-- Barra de navegación -->
+        <nav aria-label="Principal">
+            <a href="#menu">Menú</a>
+            <a href="#sucursales">Sucursales</a>
+            <a href="#menu" data-abrir-carrito>Pedir Online</a>
+        </nav>
+    </header>
+
+<main>
+
+    <section id="portada">
+        <article>
+            <img src="img/hamburguesa.png" alt="Hamburguesa artesanal con carne a la parrilla y cheddar fundido">
+            <h1>EL SABOR QUE NO SE NEGOCIA.</h1>
+            <p>Hamburguesas artesanales, carne jugosa, ingredientes frescos y combinaciones irresistibles. Preparadas para quienes saben disfrutar de una verdadera experiencia de sabor.</p>
+            <a class="boton" href="#menu" data-abrir-carrito>Pedir ahora</a>
+        </article>
+    </section>
+
+    <section id="menu">
+        <div class="Hamburgesas">
+
+            <article>
+                <img src="img/hamburguesa-2.png" alt="Hamburguesa americana con doble carne, cheddar y pepinillos" loading="lazy">
+                <h2>Americana</h2>
+                <p>
+                    La clásica americana que nunca falla: doble carne a la parrilla, cheddar fundido, pepinillos crocantes y nuestra salsa especial.
+                    Todo entre panes brioche tostados, con un sabor intenso, abundante y auténticamente americano en cada mordida.
+                </p>
+                <button type="button" class="pedido" data-nombre="Americana" data-precio="9800">Pedir ahora</button>
+            </article>
+
+            <article>
+                <img src="img/hamburguesa-3.png" alt="Hamburguesa picante con jalapeños y panceta crocante" loading="lazy">
+                <h2>Picantina</h2>
+                <p>
+                    Para los amantes del picante, esta hamburguesa combina carne a la parrilla, cheddar fundido, jalapeños, panceta crocante y salsa picante.
+                    Una explosión de sabor con el toque justo de fuego para animarse en cada mordida.
+                </p>
+                <button type="button" class="pedido" data-nombre="Picantina" data-precio="10200">Pedir ahora</button>
+            </article>
+
+            <article>
+                <img src="img/hamburguesa-4.png" alt="Hamburguesa Crunch con panceta, cebolla morada, tomate y lechuga" loading="lazy">
+                <h2>Crunch</h2>
+                <p>
+                    Una combinación irresistible de sabores: carne artesanal a la parrilla, cheddar fundido, panceta crocante, cebolla morada, tomate fresco y lechuga crujiente.
+                    Todo acompañado de nuestro pan brioche tostado, para disfrutar su sabor en cada mordida.
+                </p>
+                <button type="button" class="pedido" data-nombre="Crunch" data-precio="10500">Pedir ahora</button>
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer id="sucursales">
+    <div class="footer-contenido">
+
+        <div class="footer-col footer-sucursales">
+            <h3>Sucursales</h3>
+            <ul>
+                <li>
+                    <strong>Centro</strong>
+                    <span>Av. Principal 123</span>
+                </li>
+                <li>
+                    <strong>Costa</strong>
+                    <span>Calle del Mar 456</span>
+                </li>
+                <li>
+                    <strong>Norte</strong>
+                    <span>Av. Norte 789</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-col footer-marca">
+            <img src="img/logo.png" alt="La Burga Hamburguesería" loading="lazy">
+        </div>
+
+        <div class="footer-col">
+            <h3>Horarios</h3>
+            <ul class="horarios">
+                <li>Lunes a jueves: 19 a 00&nbsp;hs</li>
+                <li>Viernes a domingo: 19 a 01&nbsp;hs</li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contacto</h3>
+            <ul>
+                <li>Calle 123, Mar del Plata</li>
+                <li><a href="tel:+5400000000">+54 000 000 0000</a></li>
+                <li><a href="mailto:hola@tuhamburgueseria.com">hola@tuhamburgueseria.com</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h3>Seguinos</h3>
+            <ul>
+                <li><a href="#">Instagram</a></li>
+                <li><a href="#">Facebook</a></li>
+                <li><a href="#">TikTok</a></li>
+            </ul>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>

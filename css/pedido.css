@@ -1,0 +1,362 @@
+/* ========== Sistema de pedidos ========== */
+
+/* Botón "Pedir ahora" de las tarjetas ahora es <button> */
+button.pedido {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button.pedido:hover {
+  background-color: transparent;
+  color: #e63919;
+}
+
+button.pedido:disabled {
+  opacity: 0.8;
+  cursor: default;
+}
+
+.Hamburgesas .precio-tag {
+  margin: 1rem auto 0;
+  max-width: none;
+  font-family: "Roboto", Impact, sans-serif;
+  font-size: 20px;
+  line-height: 1.1;
+  color: #18100e;
+}
+
+.Hamburgesas .precio-tag + .pedido {
+  margin-top: 0.75rem;
+}
+
+.precio-tag + .pedido {
+  margin-top: 0.75rem;
+}
+
+/* ----- Botón flotante ----- */
+#carrito-fab {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right, 0px));
+  bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: 150;
+  width: 60px;
+  height: 60px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: #4a3a30;
+  color: #fefae0;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(45, 58, 46, 0.35);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#carrito-fab:hover {
+  transform: scale(1.08);
+}
+
+#carrito-fab.tiene-items {
+  background: #e63919;
+}
+
+#carrito-fab:focus-visible,
+#carrito-cerrar:focus-visible,
+.it-cant button:focus-visible,
+.link-btn:focus-visible {
+  outline: 3px solid #2B1408;
+  outline-offset: 3px;
+}
+
+#carrito-cuenta {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #fefae0;
+  color: #2B1408;
+  border: 2px solid #4a3a30;
+  font: 700 0.8rem/1 "DM Sans", system-ui, sans-serif;
+}
+
+/* ----- Panel lateral ----- */
+#carrito-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(43, 20, 8, 0.55);
+}
+
+#carrito {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  width: min(440px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: #fefae0;
+  color: #2B1408;
+  font-family: "DM Sans", system-ui, sans-serif;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.25);
+  transform: translateX(105%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#carrito.abierto {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.carrito-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(45, 58, 46, 0.15);
+}
+
+.carrito-cab h2 {
+  font-family: "Bowlby One", "Arial Black", Impact, sans-serif;
+  font-weight: 400;
+  font-size: 1.6rem;
+}
+
+#carrito-cerrar {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 2rem;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+}
+
+#carrito-cerrar:hover {
+  background: rgba(45, 58, 46, 0.1);
+}
+
+.carrito-cuerpo {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.25rem 1.5rem 2rem;
+}
+
+#carrito-vacio {
+  padding: 2rem 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* ----- Lista de productos ----- */
+#carrito-lista {
+  list-style: none;
+  margin-bottom: 1.5rem;
+}
+
+#carrito-lista li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(45, 58, 46, 0.12);
+}
+
+.it-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.it-info span {
+  opacity: 0.8;
+  font-size: 0.95rem;
+}
+
+.it-cant {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.it-cant span {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.it-cant button {
+  width: 40px;
+  height: 40px;
+  border: 2px solid #4a3a30;
+  border-radius: 50%;
+  background: transparent;
+  color: #4a3a30;
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.it-cant button:hover {
+  background: #4a3a30;
+  color: #fefae0;
+}
+
+/* ----- Formulario ----- */
+#carrito-form {
+  display: grid;
+  gap: 1rem;
+}
+
+#carrito-form[hidden],
+#carrito-lista[hidden],
+#carrito-vacio[hidden],
+#carrito-overlay[hidden],
+#p-direccion-wrap[hidden],
+#p-sucursal-wrap[hidden],
+#t-envio-fila[hidden],
+#carrito-error[hidden] {
+  display: none;
+}
+
+#carrito-form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+#carrito-form input[type="text"],
+#carrito-form select,
+#carrito-form textarea {
+  width: 100%;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid rgba(45, 58, 46, 0.25);
+  border-radius: 10px;
+  background: #fff;
+  color: #2B1408;
+  font: 500 1rem "DM Sans", system-ui, sans-serif;
+}
+
+#carrito-form input:focus,
+#carrito-form select:focus,
+#carrito-form textarea:focus {
+  outline: none;
+  border-color: #e63919;
+}
+
+#carrito-form fieldset {
+  border: none;
+  display: grid;
+  gap: 0.5rem;
+}
+
+#carrito-form legend {
+  margin-bottom: 0.35rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+#carrito-form label.radio {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid rgba(45, 58, 46, 0.25);
+  border-radius: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+#carrito-form label.radio:has(input:checked) {
+  border-color: #e63919;
+  background: rgba(230, 57, 25, 0.08);
+}
+
+#carrito-form input[type="radio"] {
+  accent-color: #e63919;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+/* ----- Totales ----- */
+.totales {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 2px solid #4a3a30;
+}
+
+.totales div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.totales .total {
+  margin-top: 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+#carrito-error {
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: rgba(230, 57, 25, 0.12);
+  color: #a3220b;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+#carrito-enviar {
+  width: 100%;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.link-btn {
+  justify-self: center;
+  border: none;
+  background: none;
+  color: #4a3a30;
+  font: 500 0.95rem "DM Sans", system-ui, sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #carrito,
+  #carrito.abierto,
+  #carrito-fab {
+    transition: none;
+  }
+}
+
+.Hamburgesas article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.Hamburgesas .precio-tag {
+  text-align: center;
+}
+
+.Hamburgesas .pedido {
+  align-self: center;
+}
