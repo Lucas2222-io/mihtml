@@ -375,6 +375,6 @@ section, footer { scroll-margin-top: 110px; }
 }
 @media (max-width: 700px) {
   #portada {
-    padding-top: 10rem;
+    padding-top: 7rem;
   }
 }
